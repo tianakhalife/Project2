@@ -57,7 +57,7 @@ The website was designed and tested at mobile, tablet and desktop screen sizes, 
 
 ## AI Tools Statement
 
-ChatGPT was used throughout this project to assist with planning, checking codes for problems, 
+ChatGPT was used throughout this project to assist with planning, checking codes for problems. 
 
 ## Project Links
 
