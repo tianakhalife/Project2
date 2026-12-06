@@ -520,3 +520,38 @@ body.dark-mode .site-footer {
 body {
     transition: background-color 0.3s, color 0.3s;
 }
+
+/* Saved recipe button */
+
+.save-button.is-saved {
+    background-color: var(--sage-green);
+    color: var(--forest-green);
+    border-color: var(--forest-green);
+    font-weight: bold;
+}
+
+body.dark-mode .save-button.is-saved {
+    background-color: #A8C5A2;
+    color: #171C18;
+}
+
+/* Saved recipe filter */
+
+[hidden] {
+    display: none !important;
+}
+
+#saved-button.filter-active {
+    background-color: var(--sage-green);
+    color: var(--forest-green);
+    border-color: var(--forest-green);
+}
+
+#empty-message {
+    background-color: var(--sage-green);
+    padding: 24px;
+    border-radius: 12px;
+    text-align: center;
+    margin-top: 24px;
+    color: var(--charcoal);
+}

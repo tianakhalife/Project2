@@ -193,3 +193,83 @@ document.addEventListener("click", function (event) {
 
 // Update saved recipes when the page loads
 updateSavedRecipes();
+
+// =================================
+// FILTER SAVED RECIPES
+// =================================
+
+const savedButton = document.querySelector("#saved-button");
+
+let showingSavedOnly = false;
+
+function filterSavedRecipes() {
+
+    if (!recipeGrid) {
+        return;
+    }
+
+    const cards = recipeGrid.querySelectorAll(".recipe-card");
+
+    let visibleCount = 0;
+
+    cards.forEach(function (card) {
+
+        const button = card.querySelector(".save-button");
+
+        const recipeId = Number(button.dataset.id);
+
+        const shouldShow = !showingSavedOnly ||
+            savedRecipes.includes(recipeId);
+
+        card.hidden = !shouldShow;
+
+        if (shouldShow) {
+            visibleCount++;
+        }
+
+    });
+
+    const emptyMessage = document.querySelector("#empty-message");
+
+    if (emptyMessage) {
+        emptyMessage.hidden = visibleCount !== 0;
+    }
+
+}
+
+if (savedButton && recipeGrid) {
+
+    savedButton.setAttribute("aria-pressed", "false");
+
+    savedButton.addEventListener("click", function () {
+
+        showingSavedOnly = !showingSavedOnly;
+
+        savedButton.classList.toggle(
+            "filter-active",
+            showingSavedOnly
+        );
+
+        savedButton.setAttribute(
+            "aria-pressed",
+            showingSavedOnly
+        );
+
+        filterSavedRecipes();
+
+        document.querySelector("#recipes").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    });
+
+}
+
+// Update the filter when a recipe is saved or removed
+document.addEventListener("click", function (event) {
+
+    if (event.target.closest(".save-button")) {
+        filterSavedRecipes();
+    }
+
+});
