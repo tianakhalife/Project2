@@ -75,3 +75,45 @@ if (recipeGrid) {
     });
 
 }
+
+// =================================
+// DARK MODE
+// =================================
+
+const darkModeButton = document.querySelector("#dark-mode");
+
+// Apply the saved theme when the page loads
+function applyTheme() {
+
+    const savedTheme = localStorage.getItem("theme");
+
+    const isDark = savedTheme === "dark";
+
+    document.body.classList.toggle("dark-mode", isDark);
+
+    if (darkModeButton) {
+        darkModeButton.textContent = isDark
+            ? "light mode"
+            : "dark mode";
+
+        darkModeButton.setAttribute("aria-pressed", isDark);
+    }
+
+}
+
+applyTheme();
+
+// Change theme when the button is clicked
+if (darkModeButton) {
+
+    darkModeButton.addEventListener("click", function () {
+
+        const isDark = document.body.classList.contains("dark-mode");
+
+        localStorage.setItem("theme", isDark ? "light" : "dark");
+
+        applyTheme();
+
+    });
+
+}
