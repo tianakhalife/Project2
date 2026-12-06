@@ -117,3 +117,79 @@ if (darkModeButton) {
     });
 
 }
+
+// =================================
+// SAVED RECIPES
+// =================================
+
+// Retrieve previously saved recipes
+let savedRecipes = JSON.parse(
+    localStorage.getItem("savedRecipes") || "[]"
+);
+
+// Update the saved counter and buttons
+function updateSavedRecipes() {
+
+    const savedCount = document.querySelector("#saved-count");
+
+    if (savedCount) {
+        savedCount.textContent = savedRecipes.length;
+    }
+
+    document.querySelectorAll(".save-button").forEach(function (button) {
+
+        const recipeId = Number(button.dataset.id);
+
+        const isSaved = savedRecipes.includes(recipeId);
+
+        button.textContent = isSaved ? "Saved" : "Save";
+
+        button.classList.toggle("is-saved", isSaved);
+
+        button.setAttribute("aria-pressed", isSaved);
+
+    });
+
+}
+
+// Save or remove a recipe
+function toggleSavedRecipe(recipeId) {
+
+    if (savedRecipes.includes(recipeId)) {
+
+        savedRecipes = savedRecipes.filter(function (id) {
+            return id !== recipeId;
+        });
+
+    } else {
+
+        savedRecipes.push(recipeId);
+
+    }
+
+    localStorage.setItem(
+        "savedRecipes",
+        JSON.stringify(savedRecipes)
+    );
+
+    updateSavedRecipes();
+
+}
+
+// Listen for Save button clicks
+document.addEventListener("click", function (event) {
+
+    const saveButton = event.target.closest(".save-button");
+
+    if (saveButton) {
+
+        const recipeId = Number(saveButton.dataset.id);
+
+        toggleSavedRecipe(recipeId);
+
+    }
+
+});
+
+// Update saved recipes when the page loads
+updateSavedRecipes();
