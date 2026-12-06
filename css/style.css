@@ -1,0 +1,23 @@
+:root {
+    --forest-green: #36573B;
+    --sage-green: #DCE5D8;
+    --warm-cream: #FAF8F3;
+    --charcoal: #252B25;
+    --white: #FFFFFF;
+}
+
+body {
+    margin: 0;
+    background-color: var(--warm-cream);
+    color: var(--charcoal);
+    font-family: Arial, sans-serif;
+}
+
+h1, h2, h3, h4 {
+    font-family: Georgia, serif;
+    font-weight: bold;
+}
+
+a {
+    text-decoration: none;
+}
