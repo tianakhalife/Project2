@@ -1040,3 +1040,29 @@ textarea:focus-visible {
     outline: 3px solid var(--forest-green);
     outline-offset: 4px;
 }
+/* Contact name fields */
+
+.contact-name-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.consent-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.consent-row input {
+    accent-color: #36573B;
+    margin-top: 5px;
+}
+
+@media (max-width: 767px) {
+    .contact-name-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}

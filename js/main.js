@@ -383,29 +383,36 @@ if (recipeDetail) {
                 </section>
                 <section class="cooking-tips">
 
-                    <h2>Cooking Tips</h2>
+                     <h2>Cooking tips</h2>
 
-                    <p>
-                        Here are some helpful tips to make your cooking experience better!
+                     <p>
+                          Prepare all your ingredients before you begin.
                     </p>
 
-                    <div id="extra-tips" hidden>
+                     <div id="extra-tips" hidden>
 
-                        <p>
-                            Always preheat your oven before baking.
-                        </p>
+                    <p>
+                         Read through the entire recipe before cooking.
+                         Measure your ingredients in advance and
+                         taste as you go.
+                     </p>
 
-                        <p>
-                            Use a sharp knife to cut ingredients evenly.
-                        </p>
+                     <p>
+                         Adjust the seasoning to your preference
+                        and enjoy your freshly prepared meal.
+                    </p>
 
-                    </div>
+                     </div>
 
-                    <button id="read-more" class="primary-button" aria-expanded="false">
+                    <button type="button"
+                         id="read-more"
+                         class="secondary-button"
+                         aria-expanded="false"
+                         aria-controls="extra-tips">
                         Read more
-                    </button>
+                     </button>
 
-                </section>
+</section>
 
             </div>
 

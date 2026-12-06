@@ -99,25 +99,20 @@
                     <form id="contact-form" novalidate>
 
                         <!-- Name -->
-                        <div class="mb-3">
+                        <div class="contact-name-row">
+                             <div class="mb-3">
+                                <label for="first-name">First name *</label>
+                                <input type="text" id="first-name"
+                                      name="firstName" class="form-control"
+                                    autocomplete="given-name" required>
+                             </div>
 
-                            <label for="full-name" class="form-label">
-                                Full name *
-                            </label>
-
-                            <input type="text"
-                                class="form-control"
-                                id="full-name"
-                                name="fullName"
-                                placeholder="Enter your name"
-                                autocomplete="name"
-                                aria-describedby="name-error"
-                                required>
-
-                            <div class="invalid-feedback" id="name-error">
-                                Please enter your name.
-                            </div>
-
+                             <div class="mb-3">
+                                 <label for="last-name">Last name *</label>
+                                 <input type="text" id="last-name"
+                                    name="lastName" class="form-control"
+                                    autocomplete="family-name" required>
+                             </div>
                         </div>
 
                         <!-- Email -->
@@ -192,6 +187,15 @@
                                 Please enter a message of at least 10 characters.
                             </div>
 
+                        </div>
+                        <div class="consent-row">
+                            <input type="checkbox" id="consent"
+                                     name="consent" required>
+
+                            <label for="consent">
+                                 I agree to have my information used
+                                 to respond to my inquiry.
+                             </label>
                         </div>
 
                         <button type="submit"
