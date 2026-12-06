@@ -472,3 +472,51 @@ button:focus-visible {
     }
 
 }
+
+/* =================================
+   DARK MODE
+   ================================= */
+
+body.dark-mode {
+    --warm-cream: #171C18;
+    --white: #252D27;
+    --charcoal: #F4F5F0;
+    --sage-green: #303F33;
+    --forest-green: #A8C5A2;
+}
+
+body.dark-mode .primary-button {
+    background-color: #A8C5A2;
+    color: #171C18;
+}
+
+body.dark-mode .primary-button:hover {
+    background-color: #C1D8BC;
+}
+
+body.dark-mode .secondary-button {
+    background-color: #252D27;
+    color: #F4F5F0;
+    border-color: #A8C5A2;
+}
+
+body.dark-mode .secondary-button:hover {
+    background-color: #303F33;
+}
+
+body.dark-mode .recipe-card {
+    border-color: #3D4A40;
+}
+
+body.dark-mode .recipe-description {
+    color: #D0D8CE;
+}
+
+body.dark-mode .site-footer {
+    background-color: #26372A;
+    color: #F4F5F0;
+}
+
+body {
+    transition: background-color 0.3s, color 0.3s;
+}
