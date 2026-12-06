@@ -363,3 +363,112 @@ button:focus-visible {
     }
 
 }
+
+/* =================================
+   RECIPE CARDS
+   ================================= */
+
+#recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 32px;
+}
+
+.recipe-card {
+    background-color: var(--white);
+    border: 1px solid #E0E4DC;
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.recipe-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+.recipe-card-content {
+    padding: 12px 0 0;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.recipe-category {
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: var(--forest-green);
+    margin: 0 0 6px;
+}
+
+.recipe-card h3 {
+    font-size: 24px;
+    line-height: 1.2;
+    margin: 0 0 8px;
+}
+
+.recipe-description {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #5D655D;
+    margin: 0 0 16px;
+    flex: 1;
+}
+
+.recipe-meta {
+    font-size: 14px;
+    color: var(--forest-green);
+    margin: 0 0 12px;
+}
+
+.recipe-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.recipe-buttons .primary-button {
+    flex: 1;
+}
+
+.recipe-buttons .primary-button,
+.recipe-buttons .secondary-button {
+    font-size: 14px;
+    padding: 10px 12px;
+}
+
+.recipe-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Tablet recipe grid */
+
+@media (max-width: 1100px) {
+
+    #recipe-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* Mobile recipe grid */
+
+@media (max-width: 767px) {
+
+    #recipe-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-top: 24px;
+    }
+
+    .recipe-image {
+        height: 200px;
+    }
+
+}
