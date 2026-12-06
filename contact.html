@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Daily Dish | Contact</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="site-header">
+        <nav class="site-nav page-container" aria-label="Main navigation">
+
+            <a class="brand" href="index.html">
+                The Daily Dish.
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="nav-links">
+                ☰
+            </button>
+
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#recipes">Recipes</a>
+                <a href="contact.html" class="active"
+                    aria-current="page">Contact</a>
+            </div>
+
+            <div class="nav-actions">
+
+                <button class="secondary-button" id="dark-mode">
+                    dark mode
+                </button>
+
+                <button class="primary-button" id="saved-button">
+                    saved: <span id="saved-count">0</span>
+                </button>
+
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- Contact Page -->
+    <main class="page-container contact-page">
+
+        <section class="contact-hero">
+
+            <p class="recipe-category">LET'S TALK FOOD.</p>
+
+            <h1>Get in touch.</h1>
+
+            <p>
+                Have a question, recipe suggestion or feedback?
+                We'd love to hear from you.
+            </p>
+
+        </section>
+
+        <div class="row g-4 contact-layout">
+
+            <!-- Contact Information -->
+            <section class="col-12 col-lg-5 contact-info">
+
+                <h2>We'd love to hear from you.</h2>
+
+                <p>
+                    Good food brings people together.
+                    Share your ideas, favourite recipes
+                    or questions with us.
+                </p>
+
+                <hr>
+
+                <ul class="contact-topics">
+                    <li>Recipe suggestions</li>
+                    <li>Questions and feedback</li>
+                    <li>Share your cooking experience</li>
+                </ul>
+
+            </section>
+
+            <!-- Contact Form -->
+            <section class="col-12 col-lg-7">
+
+                <div class="contact-form-panel">
+
+                    <h2>Send us a message</h2>
+
+                    <form id="contact-form" novalidate>
+
+                        <!-- Name -->
+                        <div class="mb-3">
+
+                            <label for="full-name" class="form-label">
+                                Full name *
+                            </label>
+
+                            <input type="text"
+                                class="form-control"
+                                id="full-name"
+                                name="fullName"
+                                placeholder="Enter your name"
+                                autocomplete="name"
+                                aria-describedby="name-error"
+                                required>
+
+                            <div class="invalid-feedback" id="name-error">
+                                Please enter your name.
+                            </div>
+
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+
+                            <label for="email" class="form-label">
+                                Email address *
+                            </label>
+
+                            <input type="email"
+                                class="form-control"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                autocomplete="email"
+                                aria-describedby="email-error"
+                                required>
+
+                            <div class="invalid-feedback" id="email-error">
+                                Please enter a valid email address.
+                            </div>
+
+                        </div>
+
+                        <!-- Subject -->
+                        <div class="mb-3">
+
+                            <label for="subject" class="form-label">
+                                Subject *
+                            </label>
+
+                            <select class="form-select"
+                                id="subject"
+                                name="subject"
+                                aria-describedby="subject-error"
+                                required>
+
+                                <option value="">Choose a subject</option>
+                                <option value="recipe">Recipe suggestion</option>
+                                <option value="question">General question</option>
+                                <option value="feedback">Website feedback</option>
+                                <option value="other">Other</option>
+
+                            </select>
+
+                            <div class="invalid-feedback" id="subject-error">
+                                Please select a subject.
+                            </div>
+
+                        </div>
+
+                        <!-- Message -->
+                        <div class="mb-3">
+
+                            <label for="message" class="form-label">
+                                Message *
+                            </label>
+
+                            <textarea class="form-control"
+                                id="message"
+                                name="message"
+                                rows="5"
+                                minlength="10"
+                                placeholder="Tell us what's on your mind..."
+                                aria-describedby="message-error"
+                                required></textarea>
+
+                            <div class="invalid-feedback" id="message-error">
+                                Please enter a message of at least 10 characters.
+                            </div>
+
+                        </div>
+
+                        <button type="submit"
+                            class="primary-button w-100">
+                            Send Message
+                        </button>
+
+                        <p class="required-note">
+                            * Required fields
+                        </p>
+
+                        <p class="required-note">
+                            This is a demonstration form.
+                            Messages are not sent to a server.
+                        </p>
+
+                        <div id="form-success"
+                            class="form-success"
+                            role="status"
+                            hidden>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="page-container footer-content">
+
+            <div>
+                <h2>The Daily Dish</h2>
+                <p>Good food. Simple ingredients.</p>
+            </div>
+
+            <div class="footer-right">
+
+                <nav aria-label="Footer navigation">
+                    <a href="index.html">Home</a> ·
+                    <a href="index.html#recipes">Recipes</a> ·
+                    <a href="contact.html">Contact</a>
+                </nav>
+
+                <p>&copy; 2026 The Daily Dish</p>
+
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>

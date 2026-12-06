@@ -433,3 +433,124 @@ if (recipeGrid && savedButton) {
     }
 
 }
+
+// =================================
+// CONTACT FORM VALIDATION
+// =================================
+
+const contactForm = document.querySelector("#contact-form");
+
+if (contactForm) {
+
+    const nameInput = document.querySelector("#full-name");
+    const emailInput = document.querySelector("#email");
+    const subjectInput = document.querySelector("#subject");
+    const messageInput = document.querySelector("#message");
+    const successMessage = document.querySelector("#form-success");
+
+    // Display or remove a validation error
+    function validateField(field, isValid) {
+
+        field.classList.toggle("is-invalid", !isValid);
+
+        field.setAttribute("aria-invalid", !isValid);
+
+        return isValid;
+
+    }
+
+    // Validate the form when submitted
+    contactForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        successMessage.hidden = true;
+
+        const nameValid = validateField(
+            nameInput,
+            nameInput.value.trim().length > 0
+        );
+
+        const emailValid = validateField(
+            emailInput,
+            emailInput.value.trim() !== "" &&
+            emailInput.validity.valid
+        );
+
+        const subjectValid = validateField(
+            subjectInput,
+            subjectInput.value !== ""
+        );
+
+        const messageValid = validateField(
+            messageInput,
+            messageInput.value.trim().length >= 10
+        );
+
+        // Stop submission if any field is invalid
+        if (!nameValid || !emailValid ||
+            !subjectValid || !messageValid) {
+
+            const firstInvalid = contactForm.querySelector(".is-invalid");
+
+            if (firstInvalid) {
+                firstInvalid.focus();
+            }
+
+            return;
+
+        }
+
+        // Display confirmation
+        successMessage.textContent =
+            "Thank you, " + nameInput.value.trim() +
+            "! Your form was completed successfully. " +
+            "This is a demo, so no message was sent.";
+
+        successMessage.hidden = false;
+
+        // Clear the form
+        contactForm.reset();
+
+        contactForm.querySelectorAll(".form-control, .form-select")
+            .forEach(function (field) {
+
+                field.classList.remove("is-invalid");
+
+                field.removeAttribute("aria-invalid");
+
+            });
+
+    });
+
+    // Revalidate fields as the user corrects them
+    contactForm.addEventListener("input", function (event) {
+
+        const field = event.target;
+
+        successMessage.hidden = true;
+
+        if (!field.classList.contains("is-invalid")) {
+            return;
+        }
+
+        if (field === nameInput) {
+            validateField(field, field.value.trim().length > 0);
+        }
+
+        if (field === emailInput) {
+            validateField(field,
+                field.value.trim() !== "" && field.validity.valid);
+        }
+
+        if (field === subjectInput) {
+            validateField(field, field.value !== "");
+        }
+
+        if (field === messageInput) {
+            validateField(field, field.value.trim().length >= 10);
+        }
+
+    });
+
+}

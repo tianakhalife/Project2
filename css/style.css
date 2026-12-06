@@ -779,3 +779,216 @@ body.dark-mode .save-button.is-saved {
     }
 
 }
+/* =================================
+   CONTACT PAGE
+   ================================= */
+
+.contact-page {
+    padding-top: 32px;
+    padding-bottom: 64px;
+    min-height: 75vh;
+}
+
+.contact-hero {
+    background-color: var(--sage-green);
+    border-radius: 20px;
+    padding: 48px 24px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.contact-hero h1 {
+    font-size: 56px;
+    margin: 12px 0 16px;
+}
+
+.contact-hero p:last-child {
+    color: var(--forest-green);
+    font-size: 18px;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Contact information */
+
+.contact-info {
+    padding-top: 24px;
+}
+
+.contact-info h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 420px;
+}
+
+.contact-info hr {
+    margin: 28px 0;
+    color: var(--forest-green);
+}
+
+.contact-topics {
+    padding-left: 20px;
+    color: var(--forest-green);
+}
+
+.contact-topics li {
+    margin-bottom: 16px;
+}
+
+/* Contact form */
+
+.contact-form-panel {
+    background-color: var(--white);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.contact-form-panel h2 {
+    font-size: 30px;
+    margin-bottom: 24px;
+}
+
+.contact-form-panel .form-label {
+    color: var(--charcoal);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.contact-form-panel .form-control,
+.contact-form-panel .form-select {
+    background-color: var(--warm-cream);
+    color: var(--charcoal);
+    border: 1px solid #BFC9BD;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: Arial, sans-serif;
+}
+
+.contact-form-panel .form-select {
+    padding-right: 36px;
+}
+
+.contact-form-panel .form-control::placeholder {
+    color: #727972;
+}
+
+.contact-form-panel .form-control:focus,
+.contact-form-panel .form-select:focus {
+    border-color: var(--forest-green);
+    box-shadow: 0 0 0 3px rgba(54, 87, 59, 0.15);
+}
+
+.contact-form-panel textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.contact-form-panel .primary-button {
+    padding: 14px;
+    margin-top: 8px;
+}
+
+.required-note {
+    font-size: 13px;
+    color: var(--forest-green);
+    margin-top: 16px;
+    margin-bottom: 0;
+}
+
+/* Validation */
+
+.contact-form-panel .is-invalid {
+    border-color: #B33A3A;
+}
+
+.contact-form-panel .invalid-feedback {
+    color: #B33A3A;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.form-success {
+    background-color: var(--sage-green);
+    color: var(--charcoal);
+    padding: 16px;
+    border-radius: 8px;
+    margin-top: 20px;
+    border-left: 4px solid var(--forest-green);
+    line-height: 1.6;
+}
+
+/* Contact dark mode */
+
+body.dark-mode .contact-form-panel .form-control,
+body.dark-mode .contact-form-panel .form-select {
+    border-color: #526453;
+    color-scheme: dark;
+}
+
+body.dark-mode .contact-form-panel .form-control::placeholder {
+    color: #A8B5A8;
+}
+
+body.dark-mode .contact-form-panel .invalid-feedback {
+    color: #FFA6A6;
+}
+
+body.dark-mode .contact-form-panel .is-invalid {
+    border-color: #FFA6A6;
+}
+
+body.dark-mode .contact-form-panel .form-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23A8C5A2' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* Mobile contact page */
+
+@media (max-width: 767px) {
+
+    .contact-page {
+        padding-top: 24px;
+        padding-bottom: 32px;
+    }
+
+    .contact-hero {
+        padding: 32px 20px;
+        margin-bottom: 24px;
+    }
+
+    .contact-hero h1 {
+        font-size: 36px;
+    }
+
+    .contact-hero p:last-child {
+        font-size: 16px;
+    }
+
+    .contact-info {
+        padding-top: 8px;
+    }
+
+    .contact-info h2 {
+        font-size: 28px;
+    }
+
+    .contact-info p {
+        font-size: 16px;
+    }
+
+    .contact-form-panel {
+        padding: 20px;
+    }
+
+    .contact-form-panel h2 {
+        font-size: 26px;
+    }
+
+}
+
