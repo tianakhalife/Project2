@@ -46,14 +46,14 @@ The website was designed and tested at mobile, tablet and desktop screen sizes, 
 
 ## Image Credits
 
-- Avocado Toast — David B Townsend, Unsplash
-- Blueberry Pancakes — nikldn, Unsplash
-- Creamy Garlic Pasta — Jarritos Mexican Soda, Unsplash
-- Mediterranean Bowl — Taylor Kiser, Unsplash
-- Honey Garlic Salmon — Sheri Silver, Unsplash
-- Chicken Tacos — Jarritos Mexican Soda, Unsplash
-- Chocolate Chip Cookies — Jennifer Pallian, Unsplash
-- Strawberry Smoothie — Sebastian Coman Photography, Unsplash
+- Avocado Toast — David B Townsend, Unsplash, https://unsplash.com/photos/bread-with-egg-and-vegetable-on-white-ceramic-plate-IQSDSFO9UuI 
+- Blueberry Pancakes — nikldn, Unsplash, https://unsplash.com/photos/baked-pancake-with-blueberry-and-slice-of-banan-qp7WA8AV2x0 
+- Creamy Garlic Pasta — Jarritos Mexican Soda, Unsplash, https://unsplash.com/photos/photo-of-a-plate-of-italian-spaghetti-with-pesto-sauce-shot-with-selective-focus-erXfF-vybuY 
+- Mediterranean Bowl — Taylor Kiser, Unsplash, https://unsplash.com/photos/vegetable-salad-on-white-ceramic-bowl-EvoIiaIVRzU
+- Honey Garlic Salmon — Sheri Silver, Unsplash, https://unsplash.com/photos/two-plates-of-food-on-a-white-table-nmJRb8MPCLQ  
+- Chicken Tacos — Jarritos Mexican Soda, Unsplash, https://unsplash.com/photos/cooked-food-on-white-and-blue-ceramic-plate-E0txIcqePac
+- Chocolate Chip Cookies — Jennifer Pallian, Unsplash, https://unsplash.com/photos/close-up-photo-of-baked-cookies-OfdDiqx8Cz8 
+- Strawberry Smoothie — Sebastian Coman Photography, Unsplash, https://unsplash.com/photos/strawberry-shake-in-clear-drinking-glass-rwBJaJdesGg
 
 ## AI Tools Statement
 
