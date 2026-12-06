@@ -90,7 +90,10 @@ function applyTheme() {
     const isDark = savedTheme === "dark";
 
     document.body.classList.toggle("dark-mode", isDark);
-
+    document.documentElement.setAttribute(
+    "data-bs-theme",
+    isDark ? "dark" : "light"
+);
     if (darkModeButton) {
         darkModeButton.textContent = isDark
             ? "light mode"
@@ -378,6 +381,31 @@ if (recipeDetail) {
                     </ol>
 
                 </section>
+                <section class="cooking-tips">
+
+                    <h2>Cooking Tips</h2>
+
+                    <p>
+                        Here are some helpful tips to make your cooking experience better!
+                    </p>
+
+                    <div id="extra-tips" hidden>
+
+                        <p>
+                            Always preheat your oven before baking.
+                        </p>
+
+                        <p>
+                            Use a sharp knife to cut ingredients evenly.
+                        </p>
+
+                    </div>
+
+                    <button id="read-more" class="primary-button" aria-expanded="false">
+                        Read more
+                    </button>
+
+                </section>
 
             </div>
 
@@ -550,6 +578,76 @@ if (contactForm) {
         if (field === messageInput) {
             validateField(field, field.value.trim().length >= 10);
         }
+
+    });
+
+}
+
+// =================================
+// LIVE CHARACTER COUNTER
+// =================================
+
+const messageField = document.querySelector("#message");
+const characterCount = document.querySelector("#character-count");
+
+if (messageField && characterCount) {
+
+    // Update the number of characters entered
+    function updateCharacterCount() {
+
+        const count = messageField.value.length;
+
+        characterCount.textContent =
+            count + " / 500 characters";
+
+        characterCount.classList.toggle(
+            "limit-reached",
+            count >= 500
+        );
+
+    }
+
+    messageField.addEventListener(
+        "input",
+        updateCharacterCount
+    );
+
+    messageField.form.addEventListener("reset", function () {
+
+        characterCount.textContent = "0 / 500 characters";
+
+        characterCount.classList.remove("limit-reached");
+
+    });
+
+    updateCharacterCount();
+
+}
+
+// =================================
+// READ MORE / SHOW LESS
+// =================================
+
+const readMoreButton = document.querySelector("#read-more");
+const extraTips = document.querySelector("#extra-tips");
+
+if (readMoreButton && extraTips) {
+
+    // Toggle the additional cooking tips
+    readMoreButton.addEventListener("click", function () {
+
+        const isExpanded =
+            readMoreButton.getAttribute("aria-expanded") === "true";
+
+        extraTips.hidden = isExpanded;
+
+        readMoreButton.setAttribute(
+            "aria-expanded",
+            String(!isExpanded)
+        );
+
+        readMoreButton.textContent =
+            isExpanded ? "Read more" : "Show less";
 
     });
 

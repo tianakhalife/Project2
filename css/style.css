@@ -991,4 +991,52 @@ body.dark-mode .contact-form-panel .form-select {
     }
 
 }
+/* Live character counter */
 
+.character-count {
+    text-align: right;
+    font-size: 13px;
+    color: var(--forest-green);
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+.character-count.limit-reached {
+    font-weight: bold;
+    color: #B33A3A;
+}
+
+body.dark-mode .character-count.limit-reached {
+    color: #FFA6A6;
+}
+/* Cooking tips */
+
+.cooking-tips {
+    grid-column: 1 / -1;
+    background-color: var(--sage-green);
+    padding: 32px;
+    border-radius: 16px;
+}
+
+.cooking-tips h2 {
+    font-size: 28px;
+    margin-bottom: 16px;
+}
+
+.cooking-tips p {
+    line-height: 1.7;
+}
+
+.cooking-tips button {
+    margin-top: 8px;
+}
+/* Keyboard accessibility */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--forest-green);
+    outline-offset: 4px;
+}
