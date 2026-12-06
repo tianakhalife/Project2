@@ -3,31 +3,106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>The Daily Dish | Home</title>
 
     <link rel="stylesheet" href="css/bootstrap.min.css">
-
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <header>
-        <h1>The Daily Dish.</h1>
+    <header class="site-header">
+        <nav class="site-nav page-container" aria-label="Main navigation">
+
+            <a class="brand" href="index.html">
+                The Daily Dish.
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="nav-links">
+                ☰
+            </button>
+
+            <div class="nav-links" id="nav-links">
+                <a href="index.html" class="active" aria-current="page">Home</a>
+                <a href="index.html#recipes">Recipes</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="secondary-button" id="dark-mode">
+                    dark mode
+                </button>
+
+                <button class="primary-button" id="saved-button">
+                    saved: <span id="saved-count">0</span>
+                </button>
+            </div>
+
+        </nav>
     </header>
 
-    <main>
-        <h2>Good food for every day.</h2>
-        <p>Discover easy recipes for every craving and every occasion.</p>
+    <main class="page-container">
+
+        <section class="hero">
+
+            <div class="hero-content">
+                <p class="tagline">FRESH. SIMPLE. DELICIOUS.</p>
+
+                <h1>Good food for<br>every day.</h1>
+
+                <p class="hero-description">
+                    Discover easy recipes for every craving
+                    and every occasion.
+                </p>
+
+                <a href="#recipes" class="primary-button">
+                    Explore Recipes
+                </a>
+            </div>
+
+            <img class="hero-image"
+                src="images/avocado-toast.jpg"
+                alt="Avocado toast topped with poached eggs">
+
+        </section>
+
+        <section id="recipes" class="recipe-section">
+
+            <h2>Explore our recipes</h2>
+            <p>Find something delicious to make today.</p>
+
+            <!-- Recipe cards will be generated with JavaScript -->
+            <div id="recipe-grid"></div>
+
+        </section>
+
     </main>
 
-    <footer>
-        <p>&copy; 2026 The Daily Dish</p>
+    <footer class="site-footer">
+        <div class="page-container footer-content">
+
+            <div>
+                <h2>The Daily Dish</h2>
+                <p>Good food. Simple ingredients.</p>
+            </div>
+
+            <div class="footer-right">
+                <nav aria-label="Footer navigation">
+                    <a href="index.html">Home</a> ·
+                    <a href="index.html#recipes">Recipes</a> ·
+                    <a href="contact.html">Contact</a>
+                </nav>
+
+                <p>&copy; 2026 The Daily Dish</p>
+            </div>
+
+        </div>
     </footer>
 
     <script src="js/bootstrap.bundle.min.js"></script>
-
     <script src="js/data.js"></script>
     <script src="js/main.js"></script>
 
