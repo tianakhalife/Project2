@@ -273,3 +273,163 @@ document.addEventListener("click", function (event) {
     }
 
 });
+
+// =================================
+// RECIPE DETAIL PAGE
+// =================================
+
+const recipeDetail = document.querySelector("#recipe-detail");
+
+if (recipeDetail) {
+
+    // Get the recipe ID from the URL
+    const params = new URLSearchParams(window.location.search);
+
+    const recipeId = Number(params.get("id"));
+
+    // Find the matching recipe
+    const recipe = recipes.find(function (item) {
+        return item.id === recipeId;
+    });
+
+    if (recipe) {
+
+        document.title = recipe.title + " | The Daily Dish";
+
+        recipeDetail.innerHTML = `
+
+            <section class="detail-hero">
+
+                <img class="detail-image"
+                    src="${recipe.image}"
+                    alt="${recipe.alt}">
+
+                <div class="detail-info">
+
+                    <p class="recipe-category">
+                        ${recipe.category}
+                    </p>
+
+                    <h1>${recipe.title}</h1>
+
+                    <p class="detail-description">
+                        ${recipe.description}
+                    </p>
+
+                    <div class="detail-meta">
+
+                        <span>${recipe.time} minutes</span>
+
+                        <span>
+                            ${recipe.servings}
+                            ${recipe.servings === 1 ? "serving" : "servings"}
+                        </span>
+
+                    </div>
+
+                    <button class="primary-button save-button"
+                        data-id="${recipe.id}"
+                        aria-pressed="false">
+                        Save
+                    </button>
+
+                </div>
+
+            </section>
+
+            <div class="detail-columns">
+
+                <section class="ingredients-panel">
+
+                    <h2>Ingredients</h2>
+
+                    <ul class="ingredient-list">
+
+                        ${recipe.ingredients.map(function (ingredient) {
+
+                            return `
+                                <li>
+                                    <label>
+                                        <input type="checkbox"
+                                            class="ingredient-checkbox">
+                                        <span>${ingredient}</span>
+                                    </label>
+                                </li>
+                            `;
+
+                        }).join("")}
+
+                    </ul>
+
+                </section>
+
+                <section class="instructions-panel">
+
+                    <h2>Instructions</h2>
+
+                    <ol class="instruction-list">
+
+                        ${recipe.instructions.map(function (instruction) {
+
+                            return `<li>${instruction}</li>`;
+
+                        }).join("")}
+
+                    </ol>
+
+                </section>
+
+            </div>
+
+        `;
+
+        // Synchronize the Save button
+        updateSavedRecipes();
+
+    } else {
+
+        recipeDetail.innerHTML = `
+            <section class="recipe-not-found">
+                <h1>Recipe not found</h1>
+                <p>Sorry, we couldn't find this recipe.</p>
+                <a href="index.html#recipes" class="primary-button">
+                    Browse Recipes
+                </a>
+            </section>
+        `;
+
+    }
+
+}
+
+// Open saved recipes from other pages
+
+if (savedButton && !recipeGrid) {
+
+    savedButton.addEventListener("click", function () {
+
+        window.location.href = "index.html?saved=true#recipes";
+
+    });
+
+}
+
+// Automatically show saved recipes when requested
+
+if (recipeGrid && savedButton) {
+
+    const pageParams = new URLSearchParams(window.location.search);
+
+    if (pageParams.get("saved") === "true") {
+
+        showingSavedOnly = true;
+
+        savedButton.classList.add("filter-active");
+
+        savedButton.setAttribute("aria-pressed", "true");
+
+        filterSavedRecipes();
+
+    }
+
+}
