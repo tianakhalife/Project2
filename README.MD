@@ -57,13 +57,7 @@ The website was designed and tested at mobile, tablet and desktop screen sizes, 
 
 ## AI Tools Statement
 
-ChatGPT was used throughout this project to assist with planning, checking codes for problems. 
-
-## Project Links
-
-- GitHub Repository: [Insert repository URL]
-- Live Website: [Insert GitHub Pages URL]
-- Figma Design: [Insert Figma URL]
+ChatGPT was used a few times during this project to assist with planning and checking codes for mistakes.
 
 ## Course Information
 
